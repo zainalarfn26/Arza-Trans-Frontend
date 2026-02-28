@@ -1,17 +1,56 @@
 <template>
   <section id="hero" class="hero-section">
-    <!-- Kontainer utama untuk mengatur layout flex -->
-    <div class="hero-main-wrapper">
-      <div class="hero-content">
-        <h1 class="hero-title">Selamat Datang di ARZA Trans</h1>
-        <p class="hero-subtitle">Sewa mobil mudah, cepat, dan terpercaya.</p>
-        <!-- Menambahkan kembali tombol Call-to-Action -->
-        <a href="#mobil" class="hero-button">Lihat Pilihan Mobil</a>
-
+    <div class="hero-background">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+    
+    <div class="hero-main-wrapper container">
+      <div class="hero-content fade-in">
+        <div class="hero-badge">🚗 Rental Mobil Terpercaya</div>
+        <h1 class="hero-title">
+          Sewa Mobil <span class="gradient-text">Mudah & Cepat</span> Bersama ARZA Trans
+        </h1>
+        <p class="hero-subtitle">
+          Dapatkan pengalaman sewa mobil terbaik dengan armada terawat, harga terjangkau, 
+          dan pelayanan profesional yang siap memenuhi kebutuhan perjalanan Anda.
+        </p>
+        <div class="hero-actions">
+          <a href="#mobil" class="hero-button primary">
+            <span>Lihat Pilihan Mobil</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#tentang" class="hero-button secondary">
+            <span>Pelajari Lebih Lanjut</span>
+          </a>
+        </div>
+        
+        <div class="hero-features">
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <span>Harga Terjangkau</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <span>Armada Lengkap</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✓</div>
+            <span>Pelayanan 24/7</span>
+          </div>
+        </div>
       </div>
-      <div class="hero-image-container">
-        <!-- Pastikan Anda menempatkan gambar Anda di direktori yang sesuai, misalnya: src/assets/img/rental.jpg -->
-        <img src="../../assets/img/rental1.jpg" alt="Sewa Mobil ARZA_Trans" class="hero-image">
+      
+      <div class="hero-image-container fade-in">
+        <div class="image-decoration"></div>
+        <img 
+          src="../../assets/img/rental1.jpg" 
+          alt="Sewa Mobil ARZA Trans" 
+          class="hero-image"
+        />
       </div>
     </div>
   </section>
@@ -19,172 +58,258 @@
 
 <style scoped>
 .hero-section {
-  padding-top: 7rem;
-  padding-bottom: 4rem; /* Padding bawah tetap sama */
-  padding-left: 2rem; /* Padding kiri/kanan tetap sama */
-  padding-right: 2rem;
-  background: linear-gradient(135deg, #f0f8ff, #d1e7ff);
-  display: flex; /* Menggunakan flexbox untuk memusatkan hero-main-wrapper */
-  justify-content: center; /* Pusatkan secara horizontal */
-  align-items: center; /* Pusatkan secara vertikal */
-  min-height: 80vh; /* Tinggi minimum hero section */
+  position: relative;
+  padding-top: 9rem;
+  padding-bottom: 5rem;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  animation: float 20s infinite ease-in-out;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #3498db, #2ecc71);
+  top: -250px;
+  right: -250px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #f39c12, #e74c3c);
+  bottom: -200px;
+  left: -200px;
+  animation-delay: 5s;
+}
+
+.orb-3 {
+  width: 350px;
+  height: 350px;
+  background: linear-gradient(135deg, #9b59b6, #e91e63);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 10s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
 }
 
 .hero-main-wrapper {
-  display: flex; /* Mengaktifkan flexbox untuk kontainer utama */
-  flex-direction: column; /* Default: item disusun secara kolom (gambar di bawah teks) */
-  align-items: center; /* Pusatkan item secara horizontal di mode kolom */
-  max-width: 1200px; /* Lebar maksimum untuk konten hero */
-  width: 100%; /* Pastikan wrapper mengisi lebar yang tersedia */
-  text-align: center; /* Teks default di tengah */
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  text-align: center;
 }
 
 .hero-content {
-  flex: 1; /* Konten akan mengisi ruang yang tersedia */
-  padding: 0 1rem; /* Padding samping untuk teks */
-  margin-bottom: 3rem; /* Jarak antara teks dan gambar saat mode kolom */
+  flex: 1;
+  max-width: 650px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 0.5rem 1.25rem;
+  border-radius: 50px;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .hero-title {
-  font-size: 3rem;
-  color: #2c3e50;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: white;
   margin-bottom: 1.5rem;
-  line-height: 1.2;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .hero-subtitle {
-  font-size: 1.5rem;
-  color: #7f8c8d;
-  max-width: 700px;
-  margin: 0 auto 2.5rem auto;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
 }
 
 .hero-button {
-  background-color: #3498db;
-  color: white;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
   text-decoration: none;
-  padding: 1rem 2.5rem;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.hero-button:hover {
-  background-color: #2980b9;
-  transform: translateY(-2px);
+.hero-button.primary {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.hero-button.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.hero-button.secondary {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-button.secondary:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-features {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  font-weight: 500;
+}
+
+.feature-icon {
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
 }
 
 .hero-image-container {
-  flex: 1; /* Gambar akan mengisi ruang yang tersedia */
-  max-width: 800px; /* Lebar maksimum gambar saat di bawah teks */
-  width: 100%; /* Pastikan gambar responsif */
-  overflow: hidden;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+}
+
+.image-decoration {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  border-radius: 24px;
+  z-index: -1;
 }
 
 .hero-image {
   width: 100%;
-  height: 100%;
-  display: block;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: float 6s infinite ease-in-out;
 }
 
-/* Media Queries untuk Responsivitas */
-
-/* Untuk layar yang lebih lebar dari 992px (desktop) */
+/* Responsive */
 @media (min-width: 992px) {
   .hero-main-wrapper {
-    flex-direction: row; /* Ubah ke baris: teks dan gambar bersebelahan */
-    text-align: left; /* Teks rata kiri saat bersebelahan */
-    justify-content: space-between; /* Memberikan ruang antara konten dan gambar */
-    align-items: center; /* Pusatkan item secara vertikal */
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
   }
 
-  .hero-content {
-    margin-bottom: 0; /* Hapus margin bawah saat mode baris */
-    padding-right: 3rem; /* Beri jarak antara teks dan gambar */
-    text-align: left; /* Pastikan teks rata kiri */
+  .hero-actions {
+    justify-content: flex-start;
   }
 
-  .hero-subtitle {
-    margin: 0 0 2.5rem 0; /* Hapus auto margin untuk subtitle */
-  }
-
-  .hero-image-container {
-    max-width: 50%; /* Sesuaikan lebar gambar saat bersebelahan */
+  .hero-features {
+    justify-content: flex-start;
   }
 }
 
-/* Penyesuaian untuk ukuran layar menengah (tablet) */
 @media (max-width: 991px) {
   .hero-section {
-    padding-top: calc(1rem + 1rem + 3rem); /* Sesuaikan padding-top untuk mobile navbar */
-    padding-bottom: 4rem; /* Sesuaikan padding bawah */
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-  .hero-title {
-    font-size: 2.5rem;
-  }
-  .hero-subtitle {
-    font-size: 1.3rem;
-    margin-bottom: 2rem;
-  }
-  .hero-content {
-    margin-bottom: 2.5rem;
-  }
-  .hero-button {
-    font-size: 1.1rem;
-    padding: 0.9rem 2rem;
-  }
-  .hero-image-container {
-    max-width: 90%; /* Gambar tetap di bawah, tapi sedikit lebih kecil */
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+    min-height: auto;
   }
 }
 
-/* Penyesuaian untuk ukuran layar kecil (mobile) */
 @media (max-width: 767px) {
   .hero-section {
-    padding-top: calc(1rem + 1rem + 4rem); /* Sesuaikan padding-top lagi untuk menu burger yang terbuka */
+    padding-top: 7rem;
     padding-bottom: 3rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    min-height: auto; /* Biarkan tinggi menyesuaikan konten */
   }
-  .hero-title {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-  }
-  .hero-subtitle {
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-  }
-  .hero-button {
-    font-size: 1rem;
-    padding: 0.8rem 1.8rem;
-  }
-  .hero-content {
-    margin-bottom: 2rem;
-  }
-  .hero-image-container {
-    max-width: 100%; /* Gambar bisa lebih lebar di mobile */
-  }
-}
 
-@media (max-width: 480px) {
-  .hero-title {
-    font-size: 1.7rem;
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
   }
-  .hero-subtitle {
-    font-size: 1rem;
-    max-width: 90%;
-  }
+
   .hero-button {
-    padding: 0.7rem 1.5rem;
-    font-size: 0.9rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-features {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
   }
 }
 </style>

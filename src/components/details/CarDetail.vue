@@ -1,11 +1,12 @@
 <template>
-  <div class="bg-blue-50 min-h-screen py-10 pt-16">
-    <div v-if="car" class="container mx-auto px-4">
-      <div class="card shadow-lg rounded-xl overflow-hidden">
-        <div class="row g-0">
-          <div class="col-md-6 p-4">
+  <div class="car-detail-wrapper">
+    <div v-if="car" class="detail-container">
+      <div class="detail-card">
+        <div class="detail-content">
+          <!-- Kolom Gambar -->
+          <div class="image-column">
             <div v-if="car.images && car.images.length > 0">
-              <div id="carouselExampleIndicators" class="carousel slide rounded-md overflow-hidden" data-bs-ride="carousel" style="height: 400px;">
+              <div id="carouselExampleIndicators" class="carousel-modern" data-bs-ride="carousel">
                 <div class="carousel-indicators">
                   <button type="button" data-bs-target="#carouselExampleIndicators" :data-bs-slide-to="index"
                           :class="{ 'active': index === 0 }" :aria-current="index === 0 ? 'true' : null"
@@ -13,8 +14,8 @@
                 </div>
                 <div class="carousel-inner">
                   <div v-for="(image, index) in car.images" :key="index"
-                       class="carousel-item rounded-md" :class="{ 'active': index === 0 }">
-                    <img :src="getImageUrl(image)" class="d-block w-100 object-cover rounded-md" style="height: 400px;" :alt="car.name">
+                       class="carousel-item" :class="{ 'active': index === 0 }">
+                    <img :src="getImageUrl(image)" class="carousel-img" :alt="car.name">
                   </div>
                 </div>
                 <button v-if="car.images.length > 1" class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
@@ -28,56 +29,59 @@
               </div>
             </div>
             <div v-else>
-              <img src="https://via.placeholder.com/600x400?text=No+Image" class="d-block w-100 object-cover rounded-md" style="height: 400px;" alt="No Image">
+              <img src="https://via.placeholder.com/600x400?text=No+Image" class="carousel-img" alt="No Image">
             </div>
           </div>
 
-          <div class="col-md-6 p-4">
-            <h1 class="text-3xl font-bold text-gray-800 mb-3 leading-tight">{{ car.brand }} {{ car.name }}</h1>
-            <p class="text-lg text-gray-600 mb-4">Tipe: <span class="font-semibold text-gray-700">{{ car.type ? car.type.name : 'N/A' }}</span></p>
-            <p class="text-2xl font-semibold text-blue-600 mb-6">Harga: {{ formatPrice(car.price) }} / hari</p>
+          <!-- Kolom Detail -->
+          <div class="info-column">
+            <div class="brand-badge">{{ car.brand }}</div>
+            <h1 class="car-title">{{ car.name }}</h1>
+            <p class="car-type">
+              <i class="fas fa-car"></i>
+              <span>{{ car.type ? car.type.name : 'N/A' }}</span>
+            </p>
+            <div class="price-tag">{{ formatPrice(car.price) }}<span class="price-period">/hari</span></div>
 
-            <div class="mb-4">
-              <h2 class="text-xl font-bold text-gray-800 mb-2">Deskripsi</h2>
-              <p class="text-gray-700 leading-relaxed text-base">{{ car.description }}</p>
+            <div class="description-box">
+              <h2 class="section-title">Deskripsi</h2>
+              <p class="description-text">{{ car.description }}</p>
             </div>
 
-            <div class="row g-3 mb-4">
-              <div class="col-sm-6">
-                <p class="text-gray-600 text-sm mb-0">Tahun Produksi:</p>
-                <p class="text-gray-800 font-medium text-lg">{{ car.year }}</p>
+            <div class="info-grid">
+              <div class="info-box">
+                <p class="info-label">Tahun Produksi</p>
+                <p class="info-value">{{ car.year }}</p>
               </div>
-              <div class="col-sm-6">
-                <p class="text-gray-600 text-sm mb-0">Status Ketersediaan:</p>
-                <p class="text-gray-800 font-medium text-lg"
-                   :class="car.status === 'available' ? 'text-green-600' : 'text-red-600'">
+              <div class="info-box">
+                <p class="info-label">Status Ketersediaan</p>
+                <p class="info-value" :class="car.status === 'available' ? 'status-available' : 'status-unavailable'">
                    {{ car.status === 'available' ? 'Tersedia' : 'Tidak Tersedia' }}
                 </p>
               </div>
             </div>
 
             <button @click="redirectToBookingFormPage"
-                    class="btn btn-primary w-100 py-2 mt-3"
+                    class="btn-booking"
                     :disabled="car.status !== 'available'">
               {{ car.status === 'available' ? 'Booking Sekarang' : 'Mobil Tidak Tersedia' }}
             </button>
 
-            <a :href="getWhatsAppLink()" target="_blank"
-               class="btn btn-success w-100 py-2 mt-2 d-flex align-items-center justify-content-center gap-2">
-               <i class="fab fa-whatsapp whatsapp-icon"></i> Hubungi via WhatsApp
+            <a :href="getWhatsAppLink()" target="_blank" class="btn-whatsapp">
+               <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
             </a>
-            </div>
+          </div>
         </div>
       </div>
     </div>
-    <div v-else-if="loading" class="text-center py-10">
-      <p class="text-xl text-gray-600 animate-pulse">Memuat detail mobil...</p>
+    <div v-else-if="loading" class="loading-state">
+      <div class="spinner"></div>
+      <p>Memuat detail mobil...</p>
     </div>
-    <div v-else class="text-center py-10">
-      <p class="text-xl text-red-500 font-semibold">Mobil tidak ditemukan atau terjadi kesalahan.</p>
-      <a href="/" class="btn btn-secondary mt-4">
-        Kembali ke Beranda
-      </a>
+    <div v-else class="error-state">
+      <i class="fas fa-exclamation-circle"></i>
+      <p>Mobil tidak ditemukan atau terjadi kesalahan.</p>
+      <a href="/" class="btn-back">Kembali ke Beranda</a>
     </div>
   </div>
 </template>
@@ -150,106 +154,275 @@ watch(car, (newCar) => {
 </script>
 
 <style scoped>
-/* Style Anda tetap sama */
-
-.bg-blue-50 {
-  padding-top: 7rem;
-  padding-bottom: 2rem;
-  background-color: #f0f8ff;
+.car-detail-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 6rem 0 3rem;
 }
 
-.card {
-  border-radius: 1rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
-.container {
+.detail-container {
   max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
 }
 
-.object-cover {
+.detail-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.detail-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+@media (max-width: 768px) {
+  .detail-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.image-column {
+  background: #f8f9fa;
+  padding: 2rem;
+}
+
+.carousel-modern {
+  border-radius: 15px;
+  overflow: hidden;
+  height: 380px;
+}
+
+.carousel-img {
+  width: 100%;
+  height: 380px;
   object-fit: cover;
+  display: block;
 }
 
-h1 {
-  font-size: 2.25rem;
+.info-column {
+  padding: 2rem;
+}
+
+.brand-badge {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.car-title {
+  font-size: 1.75rem;
   font-weight: 700;
-  color: #1f2937;
+  color: #1a202c;
+  margin-bottom: 1rem;
+  line-height: 1.2;
 }
-.text-lg {
-  font-size: 1.125rem;
+
+.car-type {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #718096;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
 }
-.font-semibold {
+
+.car-type i {
+  color: #667eea;
+  font-size: 1.3rem;
+}
+
+.car-type span {
   font-weight: 600;
 }
-.text-gray-600 {
-  color: #4b5563;
-}
-.text-blue-600 {
-  color: #2563eb;
-}
-.text-green-600 {
-  color: #16a34a;
-}
-.text-red-600 {
-  color: #dc2626;
+
+.price-tag {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
 }
 
-.btn-primary {
-  background-color: #2563eb;
-  border-color: #2563eb;
-}
-.btn-primary:hover {
-  background-color: #1d4ed8;
-  border-color: #1d4ed8;
+.price-period {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #718096;
 }
 
-/* Gaya khusus untuk tombol WhatsApp */
-.btn-success {
-    background-color: #25d366; /* Warna hijau WhatsApp */
-    border-color: #25d366;
-    color: white;
-}
-.btn-success:hover {
-    background-color: #1DA851; /* Warna hijau WhatsApp saat hover */
-    border-color: #1DA851;
-}
-/* Ubah styling ini dari .whatsapp-icon (untuk img) ke .fa-whatsapp (untuk i) */
-.whatsapp-icon {
-    font-size: 24px; /* Ukuran ikon, sesuaikan */
-    vertical-align: middle; /* Pastikan ikon sejajar dengan teks */
+.description-box {
+  background: #f8f9fa;
+  padding: 1.25rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid #667eea;
 }
 
-.btn-secondary {
-    background-color: #e2e8f0;
-    border-color: #e2e8f0;
-    color: #1e40af;
-}
-.btn-secondary:hover {
-    background-color: #bfdbfe;
-    border-color: #bfdbfe;
-}
-.shadow-md {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a202c;
+  margin-bottom: 0.5rem;
 }
 
-.d-block.w-100 {
-  display: block !important;
-  width: 100% !important;
-}
-.object-cover {
-    object-fit: cover !important;
+.description-text {
+  color: #4a5568;
+  line-height: 1.7;
+  margin: 0;
 }
 
-/* CSS untuk sudut gambar melengkung (tetap sama) */
-#carouselExampleIndicators .carousel-inner .carousel-item img {
-  border-radius: 0.5rem;
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
-#carouselExampleIndicators {
-  border-radius: 0.5rem;
-  overflow: hidden;
+
+.info-box {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 12px;
+  transition: transform 0.3s ease;
 }
-.carousel-item {
-  overflow: hidden;
-  border-radius: 0.5rem;
+
+.info-box:hover {
+  transform: translateY(-3px);
+}
+
+.info-label {
+  color: #718096;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.4rem;
+}
+
+.info-value {
+  color: #1a202c;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.status-available {
+  color: #10b981;
+}
+
+.status-unavailable {
+  color: #ef4444;
+}
+
+.btn-booking {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.btn-booking:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+}
+
+.btn-booking:disabled {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  background: #25d366;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-whatsapp:hover {
+  background: #1da851;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+  color: white;
+}
+
+.btn-whatsapp i {
+  font-size: 1.2rem;
+}
+
+.loading-state,
+.error-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: white;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1.5rem;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-state p,
+.error-state p {
+  font-size: 1.1rem;
+  margin: 1rem 0;
+}
+
+.error-state i {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.btn-back {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  background: white;
+  color: #667eea;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-back:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+  color: #667eea;
 }
 </style>
