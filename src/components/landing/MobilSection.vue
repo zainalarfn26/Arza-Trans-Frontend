@@ -2,7 +2,6 @@
   <section id="mobil" class="mobil-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-badge">🚗 Armada Kami</span>
         <h2 class="section-title">Pilihan Mobil Terbaik untuk Anda</h2>
         <p class="section-subtitle">
           Temukan mobil impian Anda dari koleksi armada terawat dan berkualitas tinggi

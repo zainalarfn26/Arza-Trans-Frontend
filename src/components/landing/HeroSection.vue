@@ -8,7 +8,6 @@
     
     <div class="hero-main-wrapper container">
       <div class="hero-content fade-in">
-        <div class="hero-badge">🚗 Rental Mobil Terpercaya</div>
         <h1 class="hero-title">
           Sewa Mobil <span class="gradient-text">Mudah & Cepat</span> Bersama ARZA Trans
         </h1>

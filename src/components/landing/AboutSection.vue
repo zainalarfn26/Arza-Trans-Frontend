@@ -23,7 +23,6 @@
         </div>
 
         <div class="about-content fade-in">
-          <span class="section-badge">🎯 Tentang Kami</span>
           <h2 class="section-title">
             Rental Mobil Terpercaya Sejak <span class="gradient-text">2020</span>
           </h2>
